@@ -30,11 +30,13 @@ Repo `dragoonant/arctic-snap` (public since 2026-12-08), started 2026-12-06 in a
 | M12-M13 layered figures | 2026-12-11 to 12-12 (`05147f1`, `9646445`) | Three attempts: a shared frame kit, then layers cut from the approved picture, then legs cut at the knee (D26-D30) |
 | M14 look-ahead sim bot | 2026-12-12 (`2fa7ee9`) | 593 of 600 climbs won, against about 1 in 10 for the old rule-following bot (D31) |
 | M15-M17 branching map, new stops, painted map and battle scenes, rig on the board | 2026-12-24 (`898f1e0`) | Owner: "it seems too vanilla right now" (the map) and "too boring right now" (the battle screen). D32-D38 |
+| M18 balance retune, M19 cleanup, counting title | 2026-12-24 (`3efb61a`) | Every pilot at 48 to 55 of 100 for the look-ahead bot. Shown title is "Watch Zero" and counts the climbs won (D39) |
 
 ## 4. Balance record
 - D16 (2026-12-08): a rule-following bot wins about 1 climb in 10 with every pilot. The owner on seeing 11-15%: "Less than 15% win rate is really low", then chose to keep it until played.
 - D31 (2026-12-12): the bot was rebuilt to look ahead and won 593 of 600, so the old target stopped meaning anything.
 - D36 (2026-12-24): the look-ahead bot should win about 1 climb in 2 with every pilot. After the branching map and before any retune it won, of 100 each: Pip and Pop 100, Mako 98, Old Bram 95, Kestrel 91, Falk 86, Ione 26 (all of Ione's losses at one boss). The retune is recorded in the repo's `docs/design.md`.
+- M18 result (2026-12-24, `npm run sim`, 100 climbs a pilot): Mako 55, Pip and Pop 52, Kestrel 51, Falk 51, Old Bram 48, Ione 48. What moved it: raising Power on ordinary enemies did nothing to squads that hide the ace behind wingmates or drones; raising it on the units that reach past the front (Snipe, Barrage) did. One pilot's result turned on whether a single Hull mod was offered before one boss, so the fix was the stop mix, not her stats. Tuning runs of 30 to 60 climbs were mostly noise; only 100-climb tables were trusted.
 
 ## 5. What the owner has and has not checked
 - Checked by the owner: the look, the mech and pilot styles, the first playable, the effects pass ("I don't see the attack effects. I see other effects though.").
