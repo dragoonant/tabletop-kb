@@ -28,8 +28,11 @@
   - 12/12 Vitest tests (`tests/combat.test.ts`) reproducing Rulebook `p056`, `p057`, `p070`, and `p074` worked examples plus edge cases.
   - 3D Gritty Tabletop Diorama dual-mech turntable (`src/scene/MechMiniature.tsx`, `DioramaPreview.tsx`) with procedural 5-part modular RDL/UN miniatures (live weapon/shield swaps, damaged glow, destroyed sockets), cratered lunar basalt plinth, obsidian shards, and laser sightline.
   - Interactive Combat & Dice Lab + Electronic Warfare Lab (`src/ui/CombatSandbox.tsx`, `MechSheetCard.tsx`, `DiceTray.tsx`) verified visually in Chrome with 0 JS/WebGL errors; deployed to GitHub Pages.
+- **Phase 2 — `v0.2.0 · 3D 12×12 Tabletop` (2026-12-29):**
+  - Pure-TS 12×12 / 36×36 grid engine (`src/engine/grid.ts`): Manhattan Range, Chebyshev Adjacency, ±45° Forward/Rear Arcs, 36×36 sub-cell LoS/Cover & Attacker-in-Contact negation, Melee Lock Break Away (`+N` exit cost), Flying Movement, and Large Unit Crush.
+  - Plain-JSON 6-phase Round State Machine (`src/engine/game.ts`): Command Phase → Planning Phase Timing Dials → Action Phase (Timing/Initiative/First-Player sort, Stances/Reboot, `1 Maneuver + 2 Action` Ticks, Starting Action gating, Firing/Melee combat) → Automatic Phase (Rule 3.5.2 Drone Target Logic) → End Phase (Integrity Loss `≤ 2` parts, Token decay, Control Zone VP, First Player flip). 17/17 Vitest tests (`tests/combat.test.ts`, `tests/game.test.ts`).
+  - Full 3D 12×12 Gritty Diorama board (`src/scene/TabletopBoard.tsx`, `DroneMiniature.tsx`) rendering official `alley` & `crossroads` terrain layouts, 10 RDL/UN units, Control Zones, Rule 25 tile-only picking, Rules 27 & 36 mouse/touch controls (`eop-has-middle-btn`), Rule 22 `eop-save` autosave/Continue, Rule 30 slide-over Battle Log, Rule 40 FIFO action announcement overlay, Undo stack, and GM Manual Override drawer. Deployed to GitHub Pages.
 
 ## 4. Next Planned Milestones
-- **Phase 2 (`v0.2.0`):** Full 12×12 / 36×36 3D Gritty Diorama Tabletop (Solo Hotseat + GM Override + Undo/Rewind + Autosave `eop-save` per Rule 22 + Tile-only picking per Rule 25 + Mouse/Touch controls per Rules 27 & 36 + FIFO Action Announcements per Rule 40 + Tutorial Dojo per Rule 38).
-- **Phase 3 (`v0.3.0`):** Dedicated Modular Squad Builder + Tactical Heuristic AI Opponent (with `ai-bench` gate).
+- **Phase 3 (`v0.3.0`):** Dedicated Modular MAP Squad Builder + Tactical Heuristic AI Opponent (with `ai-bench` gate) + Guided Tutorial Dojo (Rule 38).
 - **Phase 4 (`v0.4.0`):** Expanded faction catalog & 2-player multiplayer over command log.
