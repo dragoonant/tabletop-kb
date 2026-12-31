@@ -55,5 +55,7 @@
 
 - **`v1.2.1 · Keyboard Camera Pan & Rotate` (2026-12-31):** Added 60fps `KeyboardCameraRig` in `TabletopBoard.tsx` for camera-relative horizontal panning via `WASD` / Arrow keys (zoom-scaled speed, clamped `[-14, 14]` board bounds, ignoring editable fields and modifier combos, clearing on window blur) plus smooth `Q`/`E` orbit yaw rotation around the active target. Updated HUD camera-hint pill and deployed to GitHub Pages.
 
+- **`v1.2.2 · Fix Repeated Dice Modal & Random Match RNG Seed` (2026-12-31):** Fixed two bugs causing the exact same dice roll to replay repeatedly: (1) `dispatchGameAction` deep-clones `GameState` via `cloneState(prev)` on every action, which produced a new `state.lastCombat` object reference on every move/stance/facing/end-turn and re-triggered `CombatDiceModal`; added monotonic `lastCombatSeq` (incremented only on actual combat/explosion resolutions) and gated the modal strictly on `lastCombatSeq`; (2) replaced hardcoded seed `2026` in `TabletopView` initial match creation with a fresh random seed (`makeFreshSeed()`). Added regression test (`22/22` Vitest passing) and deployed to GitHub Pages.
+
 ## 4. Next Planned Milestones
 - Owner ear-verification of `sounds.html` (Rule 9) and optional future catalog expansion (GoF / PD / online 2P room sync).
