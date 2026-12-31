@@ -57,5 +57,7 @@
 
 - **`v1.2.2 · Fix Repeated Dice Modal & Random Match RNG Seed` (2026-12-31):** Fixed two bugs causing the exact same dice roll to replay repeatedly: (1) `dispatchGameAction` deep-clones `GameState` via `cloneState(prev)` on every action, which produced a new `state.lastCombat` object reference on every move/stance/facing/end-turn and re-triggered `CombatDiceModal`; added monotonic `lastCombatSeq` (incremented only on actual combat/explosion resolutions) and gated the modal strictly on `lastCombatSeq`; (2) replaced hardcoded seed `2026` in `TabletopView` initial match creation with a fresh random seed (`makeFreshSeed()`). Added regression test (`22/22` Vitest passing) and deployed to GitHub Pages.
 
+- **`v1.2.3 · High-Visibility 3D Unit Selection Beacons & Camera Center` (2026-12-31):** Added `UnitSelectionBeacon` in `TabletopBoard.tsx` rendering an oversized pulsing outer ground halo + 4 rotating corner reticle brackets strictly outside the `0.99`-radius plinth rim, a translucent vertical light column on active/targeted units, a bobbing 3D overhead diamond chevron, and a crisp non-interactive `<Html>` floating callsign badge (`ACTIVE` gold, `SELECTED` cyan, `⊕ TARGET` crimson). Added `C` key / `Find` button / clickable portrait smooth camera centering. Deployed to GitHub Pages.
+
 ## 4. Next Planned Milestones
 - Owner ear-verification of `sounds.html` (Rule 9) and optional future catalog expansion (GoF / PD / online 2P room sync).
