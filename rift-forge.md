@@ -1,6 +1,6 @@
 # Rift Forge (Riftbound: Origins 1:1 Digital Simulator) — living entry
 
-Repo `dragoonant/rift-forge` (public), live on Pages (`https://dragoonant.github.io/rift-forge/`, audio audition `sounds.html`), built 2026-12-29 on EVILAEGIS; current release **v0.3.0 “Deck-Combo & Value AI”**. Decisions & specs: `PLAN.md`, `NOTICE.md`, `tools/gate.mjs`.
+Repo `dragoonant/rift-forge` (public), live on Pages (`https://dragoonant.github.io/rift-forge/`, audio audition `sounds.html`), built 2026-12-29 on EVILAEGIS; current release **v0.4.0 “Hextech Steamworks & Cut-Ins”**. Decisions & specs: `PLAN.md`, `NOTICE.md`, `tools/gate.mjs`.
 
 ## 1. Overview & Owner Decisions (2026-12-29)
 - **Format:** Official **Riftbound: Origins** 1:1 TCG simulator — 217 official Origins cards + 2 official tokens (`219` cards total, `0` defects), **12 Champion Legend decks** (`40` Main including Chosen Champion + `12` Basic Runes + `3` Battlefields across all 6 Domains: Fury, Calm, Mind, Body, Chaos, Order), Awaken/Beginning/Channel/Draw/Main/Ending turn structure, Energy + Rune-recycling Power economy (`solvePayment` taps matching ready Runes for Energy first and recycles already-exhausted Runes first per Core Rules 164.2), Showdowns & Combat Damage assignment (`Tank` → Normal → `Backline`), Chain Action/Reaction priority, Conquer/Hold scoring + 8th-Point rule, Hidden cards, Legion, Accelerate, Assault, Shield, Deflect, Ganking, Deathknell, and Temporary.
@@ -32,3 +32,14 @@ Triggered by owner playtest report: `Vi, Destructive` (`ogn-036-298`) recycled T
     - `Hard vs Easy`: **9W–3L (75.0%)**, `0` capped | `empty=0.0%` | `wastedPumps=0` | `legion=60%`
     - `Hard vs Normal` (main): **9W–3L (75.0%)**, `0` capped | `empty=3.4%` | `wastedPumps=0` | `legion=60%`
     - `Hard vs Normal` (holdout): **7W–5L (58.3%)**, `0` capped | `empty=1.2%` | `wastedPumps=0` | `legion=71%`
+
+## 4. Hextech Steamworks Visual Overhaul & Hero Cut-In Videos (`v0.4.0`, 2026-12-30)
+Upgraded visual presentation to full Gundam Forge parity while maintaining Rift Forge's distinct **Piltover Art Deco Hextech Steamworks** identity (KB Rule 21):
+- **Gemini / Google Flow Hextech Media (`tools/video/`):**
+  - **2K Hextech Steamworks Playmat (`public/art/rift-mat.webp`):** Pulsing turquoise crystal hexcore, recessed Piltover brass clockwork gears, copper steam vents, and warm Edison lantern glow on dark obsidian slate.
+  - **3 Looping Hextech Title Videos (`public/video/title/hextech-1..3.mp4`, 2.77 MB total):** Cross-fading behind the Title Screen alongside synced rotating Champion Legend showcase cards and sculpted `CONDUIT 01–04` Art Deco mode plates.
+  - **24 Unique Champion & Signature Spell Cut-In Videos (`public/video/cutins/*.mp4`, 6.87 MB total, 36 card mappings):** Generated as 6 `2×2` starting-frame sheets (`plan-hero-grids.mjs`) uploaded cleanly via Windows PowerShell `-STA` `[Clipboard]::SetFileDropList` + `Ctrl+V` in Google Flow (`/animate` Omni 1.2 Flash, 720p 3s), auto-matched by Frame-0 RGB L1 distance (`L1 = 4.31–5.29` vs `41.97–51.80` runner-up, zero mis-mappings), sliced into muted fast-start `640×360` H.264 MP4s (`slice-hero-grids.mjs`), and verified for `ftyp` magic bytes in `tools/check-art.mjs` (`220 WebP + 27 MP4`).
+- **Physical Board Craft & Kinetic Hextech FX (`BoardParts.tsx`, `hextech.css`, `BattleFxLayer.tsx`, `CoinFlipModal.tsx`, `MatchEndFinale.tsx`):**
+  - **Living Battlefield Arenas:** Each Battlefield displays its real 2K Gouache artwork inside gilded brass Art Deco corner brackets with live controller auras (`YOURS` cyan/gold, `FOE` crimson/amber, `SHOWDOWN` pulsing gold).
+  - **Living Hextech Backdrop:** Rotating brass steamworks SVG gears, pulsing central hexcore radial glow, rising translucent steam wisps, drifting arcane sparks, and dual Legend domain lighting.
+  - **Physical Tactility & Collector Frames:** Count-scaled 3D `PileStack`s showing actual top Trash/Banish art, sculpted `HexcoreConduit` End-Turn/Pass dial with rotating runic bezel and glowing crystal gem, metallic foil shimmer sweeps on Champions/Legends/Signatures, 12-Champion Portrait Thumbnail Filmstrip + looping cut-in backdrops in `DeckPicker`, coordinate-exact arcane bolts / clash X-slashes / Conquer shockwaves / unit shatter bursts / stun cages + screen shake, full-screen Champion/Signature cut-in overlay, 3D spinning Piltover/Zaun `CoinFlipModal`, and cinematic `MatchEndFinale` with stats & Inspect Final Board.
